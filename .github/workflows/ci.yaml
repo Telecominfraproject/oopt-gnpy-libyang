@@ -73,48 +73,6 @@ jobs:
             wheel: win_amd64
             python-version: "3.13"
 
-          - name: "macOS 14 x86_64 Python 3.11"
-            os: macos-14-large
-            build_type: Release
-            generators: Ninja
-            wheel: macosx_14_0_x86_64
-            python-version: "3.11"
-
-          - name: "macOS 14 x86_64 Python 3.12"
-            os: macos-14-large
-            build_type: Release
-            generators: Ninja
-            wheel: macosx_14_0_x86_64
-            python-version: "3.12"
-
-          - name: "macOS 14 arm64 Python 3.11"
-            os: macos-14-xlarge
-            build_type: Release
-            generators: Ninja
-            wheel: macosx_14_0_arm64
-            python-version: "3.11"
-
-          - name: "macOS 14 arm64 Python 3.12"
-            os: macos-14-xlarge
-            build_type: Release
-            generators: Ninja
-            wheel: macosx_14_0_arm64
-            python-version: "3.12"
-
-          - name: "macOS 14 x86_64 Python 3.13"
-            os: macos-14-large
-            build_type: Release
-            generators: Ninja
-            wheel: macosx_14_0_x86_64
-            python-version: "3.13"
-
-          - name: "macOS 14 arm64 Python 3.13"
-            os: macos-14-xlarge
-            build_type: Release
-            generators: Ninja
-            wheel: macosx_14_0_arm64
-            python-version: "3.13"
-
           - name: "macOS 15 x86_64 Python 3.11"
             os: macos-15-large
             build_type: Release
@@ -157,6 +115,20 @@ jobs:
             wheel: macosx_15_0_arm64
             python-version: "3.13"
 
+          - name: "macOS 26 x86_64 Python 3.12"
+            os: macos-26-large
+            build_type: Release
+            generators: Ninja
+            wheel: macosx_26_0_x86_64
+            python-version: "3.12"
+
+          - name: "macOS 26 arm64 Python 3.12"
+            os: macos-26-xlarge
+            build_type: Release
+            generators: Ninja
+            wheel: macosx_26_0_arm64
+            python-version: "3.12"
+
           - name: "macOS 26 x86_64 Python 3.13"
             os: macos-26-large
             build_type: Release
@@ -178,7 +150,7 @@ jobs:
           git config --global core.autocrlf input
           git config --global core.eol lf
 
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           submodules: recursive
@@ -187,7 +159,7 @@ jobs:
         id: cpu-cores
         uses: SimenB/github-actions-cpu-cores@410541432439795d30db6501fb1d8178eb41e502
 
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -216,7 +188,7 @@ jobs:
       - name: Cache VCPKG
         if: startsWith(matrix.os, 'windows')
         id: cache-vcpkg
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: '${{ steps.extract-vcpkg-version.outputs.VCPKG_PATH }}/installed'
           key: 'vcpkg-3-${{ matrix.os }}-${{ matrix.build_type }}-${{ matrix.triplet }}-${{ steps.extract-vcpkg-version.outputs.VCPKG_COMMIT }}'
@@ -250,7 +222,7 @@ jobs:
           echo CXXFLAGS=" /wd4251 /wd4275" >> $GITHUB_ENV
 
       - name: GCC 14 on Mac OS 15
-        if: startsWith(matrix.os, 'macos-13')
+        if: startsWith(matrix.os, 'macos-15')
         shell: bash
         run: |
           echo CC=gcc-14 >> $GITHUB_ENV
@@ -601,35 +573,15 @@ jobs:
             wheel: macosx_15_0_arm64
             python-version: "3.13"
 
-          - name: "macOS 14 x86_64 Python 3.11"
-            os: macos-14-large
-            wheel: macosx_14_0_x86_64
-            python-version: "3.11"
-
-          - name: "macOS 14 x86_64 Python 3.12"
-            os: macos-14-large
-            wheel: macosx_14_0_x86_64
+          - name: "macOS 26 x86_64 Python 3.12"
+            os: macos-26-large
+            wheel: macosx_26_0_x86_64
             python-version: "3.12"
 
-          - name: "macOS 14 arm64 Python 3.11"
-            os: macos-14-xlarge
-            wheel: macosx_14_0_arm64
-            python-version: "3.11"
-
-          - name: "macOS 14 arm64 Python 3.12"
-            os: macos-14-xlarge
-            wheel: macosx_14_0_arm64
+          - name: "macOS 26 arm64 Python 3.12"
+            os: macos-26-xlarge
+            wheel: macosx_26_0_arm64
             python-version: "3.12"
-
-          - name: "macOS 14 x86_64 Python 3.13"
-            os: macos-14-large
-            wheel: macosx_14_0_x86_64
-            python-version: "3.13"
-
-          - name: "macOS 14 arm64 Python 3.13"
-            os: macos-14-xlarge
-            wheel: macosx_14_0_arm64
-            python-version: "3.13"
 
           - name: "macOS 26 x86_64 Python 3.13"
             os: macos-26-large
@@ -642,12 +594,12 @@ jobs:
             python-version: "3.13"
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           submodules: recursive
 
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
 
